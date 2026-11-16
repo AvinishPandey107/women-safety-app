@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 
 class BusStopCard extends StatelessWidget {
+  final Function? onMapFunction;
+  const BusStopCard({Key? key, this.onMapFunction}) : super(key: key);
+
   @override
   Widget build(BuildContext context) {
     return Padding(
@@ -8,20 +11,25 @@ class BusStopCard extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Card(
-            elevation: 4,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(20),
-            ),
-            child: SizedBox(
-              height: 100,
-              width: 120,
-              child: Center(
-                child: Image.asset(
-                  'assets/bus_stop.png',
-                  height: 700,
-                  width: 500,
-                  fit: BoxFit.contain,
+          InkWell(
+            onTap: () {
+              onMapFunction!('Bus stops near me');
+            },
+            child: Card(
+              elevation: 4,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(20),
+              ),
+              child: SizedBox(
+                height: 100,
+                width: 120,
+                child: Center(
+                  child: Image.asset(
+                    'assets/bus_stop.png',
+                    height: 700,
+                    width: 500,
+                    fit: BoxFit.contain,
+                  ),
                 ),
               ),
             ),

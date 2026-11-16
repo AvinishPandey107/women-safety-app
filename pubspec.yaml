@@ -36,7 +36,8 @@ dependencies:
   cupertino_icons: ^1.0.8
   google_fonts: ^9.0.0
   flutter_phone_direct_caller: ^2.2.1
-
+  url_launcher: ^6.3.3
+  fluttertoast: ^10.0.2
 
 dev_dependencies:
   flutter_test:
