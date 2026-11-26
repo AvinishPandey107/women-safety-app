@@ -1,6 +1,7 @@
 import 'dart:math';
 
 import 'package:flutter/material.dart';
+import 'package:women_safety_app/widgets/SafeHome/SafeHome.dart';
 import 'package:women_safety_app/widgets/home_widgets/LiveSafe.dart';
 import 'package:women_safety_app/widgets/home_widgets/custom_appbar.dart';
 import 'package:women_safety_app/widgets/home_widgets/emergency.dart';
@@ -62,6 +63,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         ),
                     ),
                     LiveSafe(),
+                    SafeHome(),
                   ],
                 )
                 )

@@ -24,7 +24,7 @@ class LiveSafe extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 500,
+      height: 160,
       width: MediaQuery.of(context).size.width,
       child: ListView(
         physics: BouncingScrollPhysics(),
