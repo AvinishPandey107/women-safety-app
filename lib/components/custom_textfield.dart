@@ -5,7 +5,7 @@ class CustomTextfield extends StatelessWidget {
   final String? hintText;
   final TextEditingController? controller;
   final String? Function(String?)? validate;
-  final String? Function(String?)? onsave;
+  final Function(String?)? onsave;
   final int? maxLines;
   final bool isPassword;
   final bool enable;
@@ -68,7 +68,7 @@ class CustomTextfield extends StatelessWidget {
           borderRadius: BorderRadius.circular(30),
           borderSide: BorderSide(
             style: BorderStyle.solid,
-            color: Color.fromARGB(255, 213, 81, 125),
+            color: Colors.red,
           ),
         ),
 
@@ -76,7 +76,7 @@ class CustomTextfield extends StatelessWidget {
           borderRadius: BorderRadius.circular(30),
           borderSide: BorderSide(
             style: BorderStyle.solid, 
-            color: primaryColor
+            color: Colors.red,width: 2,
           ),
         ),
       ),

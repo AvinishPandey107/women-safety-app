@@ -18,7 +18,7 @@ class PrimaryButton extends StatelessWidget {
       width: double.infinity,
       child: ElevatedButton(
         onPressed: () {
-          onPressed;
+          onPressed ();
         },
         child: Text(
           title,
