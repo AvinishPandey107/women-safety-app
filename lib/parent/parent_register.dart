@@ -1,3 +1,4 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:women_safety_app/components/PrimaryButton.dart';
 import 'package:women_safety_app/components/SecondaryButton.dart';
@@ -19,6 +20,22 @@ class _RegisterParentScreenState extends State<RegisterParentScreen> {
 
   _onSubmit() {
     _formKey.currentState!.save();
+    if (_formData['password'] != _formData['rpassword']) {
+      dialogueBox(context, 'Password and re-Type Password should be equal');
+    } else {
+      progressIndicator(context);
+      try {
+        FirebaseAuth auth = FirebaseAuth.instance;
+        auth.createUserWithEmailAndPassword(
+          email: _formData['email'].toString(),
+          password: _formData['password'].toString()).
+          whenComplete(()=> goTo(context, LoginScreen()));
+      } on FirebaseAuthException catch (e) {
+        dialogueBox(context, e.toString());
+      } catch (e) {
+        dialogueBox(context, e.toString());
+      }
+    }
     print(_formData['email']);
     print(_formData['password']);
   }
@@ -28,9 +45,7 @@ class _RegisterParentScreenState extends State<RegisterParentScreen> {
     return Scaffold(
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.symmetric(
-            horizontal: 10,
-          ),
+          padding: const EdgeInsets.symmetric(horizontal: 10),
           child: SingleChildScrollView(
             child: Column(
               children: [
@@ -43,167 +58,165 @@ class _RegisterParentScreenState extends State<RegisterParentScreen> {
                       Text(
                         "REGISTER AS PARENT",
                         textAlign: TextAlign.center,
-                          style: TextStyle(
-                            fontSize: 28,
-                            fontWeight: FontWeight.bold,
-                            color: Color.fromARGB(255, 213, 81, 125),
-                          ),
+                        style: TextStyle(
+                          fontSize: 28,
+                          fontWeight: FontWeight.bold,
+                          color: Color.fromARGB(255, 213, 81, 125),
+                        ),
                       ),
                       Transform.scale(
                         scale: 1.6,
                         child: Image.asset(
-                          'assets/parent_login.png', 
-                          height: 280, 
+                          'assets/parent_login.png',
+                          height: 280,
                           width: 280,
                         ),
-                      )
+                      ),
                     ],
                   ),
                 ),
                 Container(
-                    height: MediaQuery.of(context).size.height * 0.65,
-                    child: Form(
-                      key: _formKey,
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                        children: [
-                          CustomTextfield(
-                            hintText: "Enter Name",
-                            textInputAction: TextInputAction.next,
-                            keyboardtype: TextInputType.name,
-                            prefix: Icon(Icons.person_2_outlined),
-                            onsave: (name) {
-                              _formData['name'] = name ?? "";
-                            },
-                            validate: (name) {
-                              if (name!.isEmpty ||
-                                  name.length < 3) {
-                                return 'Enter Correct Name';
-                              }
-                              return null;
-                            },
-                          ),
-                          CustomTextfield(
-                            hintText: "Enter Phone Number",
-                            textInputAction: TextInputAction.next,
-                            keyboardtype: TextInputType.phone,
-                            prefix: Icon(Icons.phone_outlined),
-                            onsave: (phone) {
-                              _formData['phone'] = phone ?? "";
-                            },
-                            validate: (phone) {
-                              if (phone!.isEmpty ||
-                                  phone.length < 3) {
-                                return 'Enter Correct Phone Number';
-                              }
-                              return null;
-                            },
-                          ),
-                          
-                          CustomTextfield(
-                            hintText: "Enter E-mail",
-                            textInputAction: TextInputAction.next,
-                            keyboardtype: TextInputType.emailAddress,
-                            prefix: Icon(Icons.contact_mail_outlined),
-                            onsave: (email) {
-                              _formData['email'] = email ?? "";
-                            },
-                            validate: (email) {
-                              if (email!.isEmpty ||
-                                  email.length < 3 ||
-                                  !email.contains("@")) {
-                                return 'Enter Correct E-mail';
-                              }
-                              return null;
-                            },
-                          ),
-                          CustomTextfield(
-                            hintText: "Enter child E-mail",
-                            textInputAction: TextInputAction.next,
-                            keyboardtype: TextInputType.emailAddress,
-                            prefix: Icon(Icons.email_outlined),
-                            onsave: (cemail) {
-                              _formData['cemail'] = cemail ?? "";
-                            },
-                            validate: (cemail) {
-                              if (cemail!.isEmpty ||
-                                  cemail.length < 3 ||
-                                  !cemail.contains("@")) {
-                                return 'Enter Correct E-mail';
-                              }
-                              return null;
-                            },
-                          ),
-                          CustomTextfield(
-                            hintText: "Enter Password",
-                            isPassword: !isPasswordShown, // Obscure text when isPasswordShown is false
-                            prefix: Icon(Icons.vpn_key_rounded),
-                            onsave: (password) {
-                              _formData['password'] = password ?? "";
-                            },
-                            validate: (password) {
-                              if (password!.isEmpty || password.length < 7) {
-                                return 'Enter Correct Password';
-                              }
-                              return null;
-                            },
-                            
-                            suffix: IconButton(
-                              onPressed: () {
-                                setState(() {
-                                  isPasswordShown = !isPasswordShown;
-                                });
-                              },
-                              icon: isPasswordShown
-                                  ? Icon(Icons.visibility)
-                                  : Icon(Icons.visibility_off),
-                            ),
-                          ),
-                          CustomTextfield(
-                            hintText: "reType Password",
-                            isPassword: !isPasswordShown, // Obscure text when isPasswordShown is false
-                            prefix: Icon(Icons.vpn_key_rounded),
-                            onsave: (password) {
-                              _formData['password'] = password ?? "";
-                            },
-                            validate: (password) {
-                              if (password!.isEmpty || password.length < 7) {
-                                return 'Enter Correct Password';
-                              }
-                              return null;
-                            },
-                            
-                            suffix: IconButton(
-                              onPressed: () {
-                                setState(() {
-                                  isPasswordShown = !isPasswordShown;
-                                });
-                              },
-                              icon: isPasswordShown
-                                  ? Icon(Icons.visibility)
-                                  : Icon(Icons.visibility_off),
-                            ),
-                          ),
-                          PrimaryButton(
-                            title: 'REGISTER',
+                  height: MediaQuery.of(context).size.height * 0.65,
+                  child: Form(
+                    key: _formKey,
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                      children: [
+                        CustomTextfield(
+                          hintText: "Enter Name",
+                          textInputAction: TextInputAction.next,
+                          keyboardtype: TextInputType.name,
+                          prefix: Icon(Icons.person_2_outlined),
+                          onsave: (name) {
+                            _formData['name'] = name ?? "";
+                          },
+                          validate: (name) {
+                            if (name!.isEmpty || name.length < 3) {
+                              return 'Enter Correct Name';
+                            }
+                            return null;
+                          },
+                        ),
+                        CustomTextfield(
+                          hintText: "Enter Phone Number",
+                          textInputAction: TextInputAction.next,
+                          keyboardtype: TextInputType.phone,
+                          prefix: Icon(Icons.phone_outlined),
+                          onsave: (phone) {
+                            _formData['phone'] = phone ?? "";
+                          },
+                          validate: (phone) {
+                            if (phone!.isEmpty || phone.length < 3) {
+                              return 'Enter Correct Phone Number';
+                            }
+                            return null;
+                          },
+                        ),
+
+                        CustomTextfield(
+                          hintText: "Enter E-mail",
+                          textInputAction: TextInputAction.next,
+                          keyboardtype: TextInputType.emailAddress,
+                          prefix: Icon(Icons.contact_mail_outlined),
+                          onsave: (email) {
+                            _formData['email'] = email ?? "";
+                          },
+                          validate: (email) {
+                            if (email!.isEmpty ||
+                                email.length < 3 ||
+                                !email.contains("@")) {
+                              return 'Enter Correct E-mail';
+                            }
+                            return null;
+                          },
+                        ),
+                        CustomTextfield(
+                          hintText: "Enter child E-mail",
+                          textInputAction: TextInputAction.next,
+                          keyboardtype: TextInputType.emailAddress,
+                          prefix: Icon(Icons.email_outlined),
+                          onsave: (cemail) {
+                            _formData['cemail'] = cemail ?? "";
+                          },
+                          validate: (cemail) {
+                            if (cemail!.isEmpty ||
+                                cemail.length < 3 ||
+                                !cemail.contains("@")) {
+                              return 'Enter Correct E-mail';
+                            }
+                            return null;
+                          },
+                        ),
+                        CustomTextfield(
+                          hintText: "Enter Password",
+                          isPassword: !isPasswordShown, // Obscure text when isPasswordShown is false
+                          prefix: Icon(Icons.vpn_key_rounded),
+                          onsave: (password) {
+                            _formData['password'] = password ?? "";
+                          },
+                          validate: (password) {
+                            if (password!.isEmpty || password.length < 7) {
+                              return 'Enter Correct Password';
+                            }
+                            return null;
+                          },
+
+                          suffix: IconButton(
                             onPressed: () {
-                              if (_formKey.currentState!.validate()) {
-                                _onSubmit();
-                              }
+                              setState(() {
+                                isPasswordShown = !isPasswordShown;
+                              });
                             },
+                            icon: isPasswordShown
+                                ? Icon(Icons.visibility)
+                                : Icon(Icons.visibility_off),
                           ),
-                        ],
-                      ),
+                        ),
+                        CustomTextfield(
+                          hintText: "reType Password",
+                          isPassword: !isPasswordShown, // Obscure text when isPasswordShown is false
+                          prefix: Icon(Icons.vpn_key_rounded),
+                          onsave: (password) {
+                            _formData['rpassword'] = password ?? "";
+                          },
+                          validate: (password) {
+                            if (password!.isEmpty || password.length < 7) {
+                              return 'Enter Correct Password';
+                            }
+                            return null;
+                          },
+
+                          suffix: IconButton(
+                            onPressed: () {
+                              setState(() {
+                                isPasswordShown = !isPasswordShown;
+                              });
+                            },
+                            icon: isPasswordShown
+                                ? Icon(Icons.visibility)
+                                : Icon(Icons.visibility_off),
+                          ),
+                        ),
+                        PrimaryButton(
+                          title: 'REGISTER',
+                          onPressed: () {
+                            if (_formKey.currentState!.validate()) {
+                              _onSubmit();
+                            }
+                          },
+                        ),
+                      ],
                     ),
                   ),
-            
-                  // Register New User
-                  Secondarybutton(
-                    title: 'Login with your account',
-                    onPressed: () {
-                      goTo(context, LoginScreen());
-                    },
-                  ),
+                ),
+
+                // Register New User
+                Secondarybutton(
+                  title: 'Login with your account',
+                  onPressed: () {
+                    goTo(context, LoginScreen());
+                  },
+                ),
               ],
             ),
           ),
