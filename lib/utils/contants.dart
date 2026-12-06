@@ -13,13 +13,13 @@ void goTo(BuildContext context, Widget nextScreen){
   );
 }
 
-progressIndicator(BuildContext context){
-  showDialog(
-      barrierDismissible: false,
-      context: context, builder: (context) => Center(child: CircularProgressIndicator(
-        backgroundColor: primaryColor,
-        strokeWidth: 4,
-      )));
+Widget progressIndicator(BuildContext context) {
+  return Center(
+    child: CircularProgressIndicator(
+      backgroundColor: primaryColor,
+      strokeWidth: 4,
+    ),
+  );
 }
 
 dialogueBox(BuildContext context, String text){
