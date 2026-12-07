@@ -4,7 +4,16 @@ class UserModel {
   String? phone;
   String? childEmail;
   String? guardianEmail;
-  UserModel({this.name,this.id, this.childEmail, this.guardianEmail, this.phone});
+  String? type;
+
+  UserModel({
+    this.name,
+    this.id,
+    this.childEmail,
+    this.guardianEmail,
+    this.phone,
+    this.type,
+  });
 
   Map<String, dynamic> toJson() => {
     'name': name,
@@ -12,5 +21,6 @@ class UserModel {
     'childEmail': childEmail,
     'id': id,
     'guardianEmail': guardianEmail,
+    'type':type,
   };
 }
