@@ -13,5 +13,11 @@ class MySharedPreference {
     return await _preferences!.setString(key, type);
   }
 
-  static Future<String>? getUserType()async =>await _preferences!.getString(key)??"";
+  static Future<String>? getUserType() async =>
+      await _preferences!.getString(key) ?? "";
+
+  static Future<void> saveGuardianEmail(String uid, String email) async {
+    final normalizedEmail = email.trim().toLowerCase();
+    await _preferences!.setString('sos_guardian_email_$uid', normalizedEmail);
+  }
 }

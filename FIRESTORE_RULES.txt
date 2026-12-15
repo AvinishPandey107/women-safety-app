@@ -1,11 +1,10 @@
 FIRESTORE RULES AND COLLECTION SCHEMA
 =====================================
 
-These rules cover only the collection this code currently writes: users/{uid}.
-They intentionally deny all other reads and writes. The SOS, route, chat,
-review, and guardian-alert collections described in the original proposal are
-not implemented and must not be enabled until account linking and responder
-authorization are designed and tested.
+Guardian access is scoped to the exact guardianEmail entered by the user in
+their own profile. A signed-in guardian can only read and acknowledge alerts
+addressed to the guardian account's Firebase Authentication email. Other
+collections remain denied by default.
 
 PASTEABLE RULES
 ---------------
@@ -42,6 +41,91 @@ service cloud.firestore {
         && request.resource.data.type in ['child', 'parent'];
     }
 
+    function alertOwner(alert) {
+      return signedIn() && request.auth.uid == alert.ownerUid;
+    }
+
+    function alertGuardian(alert) {
+      return signedIn()
+        && request.auth.token.email is string
+        && request.auth.token.email == alert.guardianEmail;
+    }
+
+    function validNewAlert(sosId) {
+      let profile = get(
+        /databases/$(database)/documents/users/$(request.auth.uid)
+      ).data;
+      let data = request.resource.data;
+      return data.keys().hasOnly([
+          'sosId',
+          'ownerUid',
+          'ownerName',
+          'guardianEmail',
+          'status',
+          'lat',
+          'lng',
+          'mapUrl',
+          'batteryPercent',
+          'motionState',
+          'speedKmh',
+          'createdAt',
+          'lastUpdatedAt',
+          'acknowledgedByGuardian',
+          'testMode'
+        ])
+        && data.keys().hasAll([
+          'sosId',
+          'ownerUid',
+          'ownerName',
+          'guardianEmail',
+          'status',
+          'lat',
+          'lng',
+          'mapUrl',
+          'batteryPercent',
+          'motionState',
+          'speedKmh',
+          'createdAt',
+          'lastUpdatedAt',
+          'acknowledgedByGuardian',
+          'testMode'
+        ])
+        && data.sosId == sosId
+        && data.ownerUid == request.auth.uid
+        && data.ownerName is string
+        && data.guardianEmail is string
+        && data.guardianEmail.size() > 0
+        && data.guardianEmail == profile.guardianEmail
+        && data.status == 'ACTIVE'
+        && (
+          (data.lat == null && data.lng == null && data.mapUrl == null)
+          || (
+            data.lat is number
+            && data.lng is number
+            && data.lat >= -90
+            && data.lat <= 90
+            && data.lng >= -180
+            && data.lng <= 180
+            && data.mapUrl is string
+          )
+        )
+        && data.batteryPercent is int
+        && data.batteryPercent >= 0
+        && data.batteryPercent <= 100
+        && data.motionState in [
+          'Stationary',
+          'Walking',
+          'Running',
+          'Moving Vehicle'
+        ]
+        && data.speedKmh is number
+        && data.speedKmh >= 0
+        && data.acknowledgedByGuardian == false
+        && data.testMode is bool
+        && data.createdAt == request.time
+        && data.lastUpdatedAt == request.time;
+    }
+
     match /users/{uid} {
       allow create: if signedIn()
                     && request.auth.uid == uid
@@ -55,14 +139,79 @@ service cloud.firestore {
       allow delete: if false;
     }
 
+    match /sos_alerts/{sosId} {
+      allow create: if signedIn() && validNewAlert(sosId);
+      allow get, list: if alertOwner(resource.data)
+                       || alertGuardian(resource.data);
+      allow update: if (
+          alertGuardian(resource.data)
+          && resource.data.acknowledgedByGuardian == false
+          && request.resource.data.acknowledgedByGuardian == true
+          && request.resource.data.acknowledgedAt == request.time
+          && request.resource.data.diff(resource.data)
+              .affectedKeys()
+              .hasOnly(['acknowledgedByGuardian', 'acknowledgedAt'])
+        ) || (
+          alertOwner(resource.data)
+          && resource.data.status == 'ACTIVE'
+          && request.resource.data.status == 'RESOLVED_SAFE'
+          && request.resource.data.lastUpdatedAt == request.time
+          && request.resource.data.diff(resource.data)
+              .affectedKeys()
+              .hasOnly(['status', 'lastUpdatedAt'])
+        );
+      allow delete: if false;
+
+    }
+
+    match /ble_relays/{relayId} {
+      function parentAlert() {
+        return get(
+          /databases/$(database)/documents/sos_alerts/$(resource.data.victimSosId)
+        ).data;
+      }
+
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly([
+          'helperUid',
+          'victimSosId',
+          'lat',
+          'lng',
+          'rssi',
+          'source',
+          'createdAt'
+        ])
+        && request.resource.data.helperUid == request.auth.uid
+        && request.resource.data.victimSosId is string
+        && request.resource.data.victimSosId.size() >= 8
+        && request.resource.data.victimSosId.size() <= 12
+        && request.resource.data.lat is number
+        && request.resource.data.lat >= -90
+        && request.resource.data.lat <= 90
+        && request.resource.data.lng is number
+        && request.resource.data.lng >= -180
+        && request.resource.data.lng <= 180
+        && request.resource.data.rssi is int
+        && request.resource.data.source == 'BLE_RELAYED'
+        && request.resource.data.createdAt == request.time;
+      allow get, list: if exists(
+          /databases/$(database)/documents/sos_alerts/$(resource.data.victimSosId)
+        )
+        && (
+          alertOwner(parentAlert())
+          || alertGuardian(parentAlert())
+        );
+      allow update, delete: if false;
+    }
+
     match /{document=**} {
       allow read, write: if false;
     }
   }
 }
 
-CURRENT COLLECTION SCHEMA
--------------------------
+COLLECTION SCHEMA
+-----------------
 
 users/{uid}
   name: string
@@ -72,16 +221,44 @@ users/{uid}
   id: string (must equal the Firebase Authentication UID)
   type: "child" | "parent"
 
-The app currently stores each profile under the authenticated user's UID.
-Each user can read only their own profile. The email fields do not establish a
-trusted guardian relationship by themselves.
+sos_alerts/{sosId}
+  sosId: string (8-12 alphanumeric characters; equals document ID)
+  ownerUid: string
+  ownerName: string
+  guardianEmail: string (must equal users/{ownerUid}.guardianEmail)
+  status: "ACTIVE" | "RESOLVED_SAFE"
+  lat: number | null
+  lng: number | null
+  mapUrl: string | null
+  batteryPercent: integer (0-100)
+  motionState: "Stationary" | "Walking" | "Running" | "Moving Vehicle"
+  speedKmh: number
+  createdAt: timestamp
+  lastUpdatedAt: timestamp
+  acknowledgedByGuardian: boolean
+  acknowledgedAt: timestamp (added by guardian acknowledgement)
+  testMode: boolean
 
-UNIMPLEMENTED / DISABLED SCHEMAS
---------------------------------
+ble_relays/{relayId}
+  helperUid: string
+  victimSosId: string (must equal parent sosId)
+  lat: number
+  lng: number
+  rssi: integer
+  source: "BLE_RELAYED"
+  createdAt: timestamp
 
-The requested sos_alerts, route_points, ble_relays, chat, and review data
-structures are not written by this app and have no access rules here. Do not
-add broad authenticated-user access or public read/write rules to enable them.
-Before adding these collections, store and verify an explicit owner/guardian
-UID relationship, define per-field validation and allowed status transitions,
-and test the rules with the Firebase Emulator Suite.
+Trusted phone numbers are stored locally in SharedPreferences and are never
+uploaded to Firestore. The Guardian Dashboard query must filter by
+guardianEmail == the signed-in Firebase Authentication email. Test alerts use
+the same authorization rules and are visibly marked as testMode.
+
+BLE relay docs are top-level so a helper can queue a relay while the victim's
+device is offline and its sos_alerts document has not synchronized yet. A
+guardian can read a relay only after the referenced alert exists and the
+guardian email on that alert matches the signed-in account.
+
+These client rules are not a substitute for testing in the Firebase Emulator
+Suite before production deployment. SOS write failures are shown in the app;
+test with two authenticated accounts whose email pairing is configured by the
+user.

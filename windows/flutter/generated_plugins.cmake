@@ -3,9 +3,13 @@
 #
 
 list(APPEND FLUTTER_PLUGIN_LIST
+  battery_plus
+  connectivity_plus
   firebase_core
   cloud_firestore
   firebase_auth
+  flutter_ble_peripheral
+  flutter_blue_plus_winrt
   geolocator_windows
   permission_handler_windows
   url_launcher_windows

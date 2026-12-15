@@ -183,7 +183,8 @@ class _RegisterChildScreenState extends State<RegisterChildScreen> {
                                     keyboardtype: TextInputType.emailAddress,
                                     prefix: Icon(Icons.contact_mail_outlined),
                                     onsave: (gemail) {
-                                      _formData['gemail'] = gemail ?? "";
+                                      _formData['gemail'] =
+                                          gemail?.trim().toLowerCase() ?? "";
                                     },
                                     validate: (gemail) {
                                       if (gemail!.isEmpty ||

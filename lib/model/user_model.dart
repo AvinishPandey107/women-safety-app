@@ -21,6 +21,6 @@ class UserModel {
     'childEmail': childEmail,
     'id': id,
     'guardianEmail': guardianEmail,
-    'type':type,
+    'type': type,
   };
 }

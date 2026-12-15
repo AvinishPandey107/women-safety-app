@@ -22,46 +22,54 @@ class _LoginScreenState extends State<LoginScreen> {
   final _formData = Map<String, Object>();
   bool isLoading = false;
 
-  _onSubmit() async {
+  Future<void> _onSubmit() async {
     _formKey.currentState!.save();
+    if (!mounted) {
+      return;
+    }
+    setState(() {
+      isLoading = true;
+    });
     try {
-      setState(() {
-        isLoading = true;
-      });
-      UserCredential userCredential = await FirebaseAuth.instance
+      final UserCredential userCredential = await FirebaseAuth.instance
           .signInWithEmailAndPassword(
             email: _formData['email'].toString(),
             password: _formData['password'].toString(),
           );
-      if (userCredential.user != null) {
-        setState(() {
-          isLoading = false;
-        });
-        FirebaseFirestore.instance
-            .collection('users')
-            .doc(userCredential.user!.uid)
-            .get()
-            .then(
-              (value) => {
-                if (value['type'] == 'parent')
-                  {
-                    print(value['type']),
-                    MySharedPreference.saveUserType('parent'),
-                    goTo(context, ParentHomeScreen()),
-                  }
-                else
-                  {
-                    MySharedPreference.saveUserType('child'),
-                    goTo(context, HomeScreen()),
-                  },
-              },
-            );
-        goTo(context, HomeScreen());
+      final user = userCredential.user;
+      if (user == null) {
+        throw StateError('Authentication completed without a user account.');
       }
+      final profile = await FirebaseFirestore.instance
+          .collection('users')
+          .doc(user.uid)
+          .get();
+      final data = profile.data();
+      final type = data?['type'];
+      if (type != 'child' && type != 'parent') {
+        throw StateError('The account profile is missing a valid user role.');
+      }
+
+      await MySharedPreference.saveUserType(type as String);
+      final guardianEmail = data?['guardianEmail'];
+      if (type == 'child' && guardianEmail is String) {
+        await MySharedPreference.saveGuardianEmail(user.uid, guardianEmail);
+      }
+      if (!mounted) {
+        return;
+      }
+      final nextScreen = type == 'parent'
+          ? const ParentHomeScreen()
+          : const HomeScreen();
+      await Navigator.of(context).pushAndRemoveUntil<void>(
+        MaterialPageRoute<void>(builder: (_) => nextScreen),
+        (_) => false,
+      );
     } on FirebaseAuthException catch (e) {
-      setState(() {
-        isLoading = false;
-      });
+      if (!mounted) {
+        return;
+      }
+      setState(() => isLoading = false);
       print('Firebase Auth Error Code: ${e.code}');
 
       if (e.code == 'user-not-found') {
@@ -75,14 +83,11 @@ class _LoginScreenState extends State<LoginScreen> {
         dialogueBox(context, e.message ?? 'Authentication error occurred.');
       }
     } catch (e) {
-      setState(() {
-        isLoading = false;
-      });
-      dialogueBox(context, e.toString());
+      if (mounted) {
+        setState(() => isLoading = false);
+        dialogueBox(context, e.toString());
+      }
     }
-
-    print(_formData['email']);
-    print(_formData['password']);
   }
 
   @override
@@ -177,7 +182,6 @@ class _LoginScreenState extends State<LoginScreen> {
                                   PrimaryButton(
                                     title: 'LOGIN',
                                     onPressed: () {
-                                      progressIndicator(context);
                                       if (_formKey.currentState!.validate()) {
                                         _onSubmit();
                                       }
