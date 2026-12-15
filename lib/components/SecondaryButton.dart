@@ -1,5 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:women_safety_app/utils/contants.dart';
+import 'package:material_ui/material_ui.dart';
 
 class Secondarybutton extends StatelessWidget {
   final String title;
@@ -22,7 +21,7 @@ class Secondarybutton extends StatelessWidget {
           style: TextStyle(
             fontSize: 20,
             color: Color.fromARGB(255, 50, 87, 190),
-          )
+          ),
         ),
       ),
     );

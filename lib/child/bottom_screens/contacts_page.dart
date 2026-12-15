@@ -1,5 +1,5 @@
 import 'package:flutter_contacts/flutter_contacts.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:women_safety_app/utils/contants.dart';
 
@@ -48,8 +48,9 @@ class _ContactsPageState extends State<ContactsPage> {
   }
 
   Future<void> getAllContacts() async {
-    List<Contact> _contacts =
-        await FlutterContacts.getContacts(withProperties: true);
+    List<Contact> _contacts = await FlutterContacts.getContacts(
+      withProperties: true,
+    );
     setState(() {
       contacts = _contacts;
     });
@@ -61,9 +62,7 @@ class _ContactsPageState extends State<ContactsPage> {
       body: ListView.builder(
         itemCount: contacts.length,
         itemBuilder: (BuildContext context, int index) {
-          return ListTile(
-            title: Text(contacts[index].displayName),
-          );
+          return ListTile(title: Text(contacts[index].displayName));
         },
       ),
     );

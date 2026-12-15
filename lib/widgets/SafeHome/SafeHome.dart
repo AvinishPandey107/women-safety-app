@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class SafeHome extends StatelessWidget {
   showModelSafeHome(BuildContext context) {
@@ -12,9 +12,8 @@ class SafeHome extends StatelessWidget {
             borderRadius: BorderRadius.only(
               topLeft: Radius.circular(20),
               topRight: Radius.circular(20),
-            )
+            ),
           ),
-
         );
       },
     );

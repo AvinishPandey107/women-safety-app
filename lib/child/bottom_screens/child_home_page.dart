@@ -1,6 +1,6 @@
 import 'dart:math';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:women_safety_app/widgets/SafeHome/SafeHome.dart';
 import 'package:women_safety_app/widgets/home_widgets/LiveSafe.dart';
 import 'package:women_safety_app/widgets/home_widgets/custom_appbar.dart';
@@ -36,11 +36,7 @@ class _HomeScreenState extends State<HomeScreen> {
           padding: const EdgeInsets.all(8.0),
           child: Column(
             children: [
-              CustomAppbar(
-                quoteIndex: qIndex, 
-                onTap: 
-                getRandomQuote
-              ),
+              CustomAppbar(quoteIndex: qIndex, onTap: getRandomQuote),
               Expanded(
                 child: ListView(
                   shrinkWrap: true,
@@ -49,24 +45,28 @@ class _HomeScreenState extends State<HomeScreen> {
                       padding: const EdgeInsets.all(8.0),
                       child: Text(
                         "EMERGENCY",
-                        style:
-                        TextStyle(fontSize: 35, fontWeight: FontWeight.w100)
+                        style: TextStyle(
+                          fontSize: 35,
+                          fontWeight: FontWeight.w100,
                         ),
+                      ),
                     ),
                     Emergency(),
                     Padding(
                       padding: const EdgeInsets.all(8.0),
                       child: Text(
                         "Explore LiveSafe",
-                        style:
-                        TextStyle(fontSize: 28, fontWeight: FontWeight.w100)
+                        style: TextStyle(
+                          fontSize: 28,
+                          fontWeight: FontWeight.w100,
                         ),
+                      ),
                     ),
                     LiveSafe(),
                     SafeHome(),
                   ],
-                )
-                )
+                ),
+              ),
             ],
           ),
         ),

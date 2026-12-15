@@ -1,10 +1,10 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_phone_direct_caller/flutter_phone_direct_caller.dart';
 
 class AmbulanceEmergency extends StatelessWidget {
   const AmbulanceEmergency({super.key});
 
-  _callNumber(String number) async{
+  _callNumber(String number) async {
     await FlutterPhoneDirectCaller.callNumber(number);
   }
 
@@ -39,7 +39,12 @@ class AmbulanceEmergency extends StatelessWidget {
                 children: [
                   CircleAvatar(
                     radius: 30,
-                    backgroundColor: const Color.fromARGB(40, 255, 255, 255).withOpacity(0.1),
+                    backgroundColor: const Color.fromARGB(
+                      40,
+                      255,
+                      255,
+                      255,
+                    ).withValues(alpha: 0.1),
                     child: Image.asset(
                       "assets/bright-pink-ambulance-cartoon-icon-symbol-star-life-emergency-medical-vehicle-vibrant-representing-services-412209500-removebg-preview.png",
                     ),
@@ -49,43 +54,45 @@ class AmbulanceEmergency extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('Ambulance Emergency',
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontWeight: FontWeight.bold,
-                          fontSize: MediaQuery.of(context).size.width*0.05,
-                        ),
+                        Text(
+                          'Ambulance Emergency',
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontWeight: FontWeight.bold,
+                            fontSize: MediaQuery.of(context).size.width * 0.05,
+                          ),
                         ),
                         Text(
                           'AMBULANCE',
                           style: TextStyle(
                             color: const Color.fromARGB(255, 207, 250, 254),
                             fontWeight: FontWeight.bold,
-                            fontSize: MediaQuery.of(context).size.width*0.04,
+                            fontSize: MediaQuery.of(context).size.width * 0.04,
                           ),
                         ),
                         Container(
                           height: 30,
                           width: 80,
-                          
+
                           decoration: BoxDecoration(
                             color: const Color.fromARGB(255, 207, 250, 254),
-                            borderRadius: BorderRadius.circular(20)
+                            borderRadius: BorderRadius.circular(20),
                           ),
                           child: Center(
                             child: Text(
                               '1-0-2',
                               style: TextStyle(
-                              color: const Color.fromARGB(255, 0, 96, 100),
-                              fontWeight: FontWeight.bold,
-                              fontSize: MediaQuery.of(context).size.width*0.07,
+                                color: const Color.fromARGB(255, 0, 96, 100),
+                                fontWeight: FontWeight.bold,
+                                fontSize:
+                                    MediaQuery.of(context).size.width * 0.07,
                               ),
                             ),
                           ),
-                        )
+                        ),
                       ],
                     ),
-                  )
+                  ),
                 ],
               ),
             ),

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:women_safety_app/child/bottom_screens/chat_page.dart';
 import 'package:women_safety_app/child/bottom_screens/child_home_page.dart';
 import 'package:women_safety_app/child/bottom_screens/contacts_page.dart';
@@ -37,7 +37,10 @@ class _BottomPageState extends State<BottomPage> {
         onTap: onTapped,
         items: [
           BottomNavigationBarItem(label: 'home', icon: Icon(Icons.home)),
-          BottomNavigationBarItem(label: 'contacts',icon: Icon(Icons.contacts)),
+          BottomNavigationBarItem(
+            label: 'contacts',
+            icon: Icon(Icons.contacts),
+          ),
           BottomNavigationBarItem(label: 'chats', icon: Icon(Icons.chat)),
           BottomNavigationBarItem(label: 'Reviews', icon: Icon(Icons.reviews)),
           BottomNavigationBarItem(label: 'Profile', icon: Icon(Icons.person)),

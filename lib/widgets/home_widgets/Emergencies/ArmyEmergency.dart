@@ -1,10 +1,10 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_phone_direct_caller/flutter_phone_direct_caller.dart';
 
 class ArmyEmergency extends StatelessWidget {
   const ArmyEmergency({super.key});
 
-  _callNumber(String number) async{
+  _callNumber(String number) async {
     await FlutterPhoneDirectCaller.callNumber(number);
   }
 
@@ -39,7 +39,7 @@ class ArmyEmergency extends StatelessWidget {
                 children: [
                   CircleAvatar(
                     radius: 30,
-                    backgroundColor: Colors.white.withOpacity(0.1),
+                    backgroundColor: Colors.white.withValues(alpha: 0.1),
                     child: Image.asset(
                       "assets/soldier-army-with-gun-cartoon-icon-illustration-people-profession-icon-concept-isolated-premium-flat-cartoon-style-vector-removebg-preview.png",
                     ),
@@ -49,43 +49,45 @@ class ArmyEmergency extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('Police Emergency',
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontWeight: FontWeight.bold,
-                          fontSize: MediaQuery.of(context).size.width*0.05,
-                        ),
+                        Text(
+                          'Police Emergency',
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontWeight: FontWeight.bold,
+                            fontSize: MediaQuery.of(context).size.width * 0.05,
+                          ),
                         ),
                         Text(
                           'POLICE',
                           style: TextStyle(
                             color: Colors.white,
                             fontWeight: FontWeight.bold,
-                            fontSize: MediaQuery.of(context).size.width*0.04,
+                            fontSize: MediaQuery.of(context).size.width * 0.04,
                           ),
                         ),
                         Container(
                           height: 30,
                           width: 80,
-                          
+
                           decoration: BoxDecoration(
                             color: const Color.fromARGB(255, 219, 234, 245),
-                            borderRadius: BorderRadius.circular(20)
+                            borderRadius: BorderRadius.circular(20),
                           ),
                           child: Center(
                             child: Text(
                               '1-0-0',
                               style: TextStyle(
-                              color: const Color.fromARGB(255, 27, 92, 176),
-                              fontWeight: FontWeight.bold,
-                              fontSize: MediaQuery.of(context).size.width*0.07,
+                                color: const Color.fromARGB(255, 27, 92, 176),
+                                fontWeight: FontWeight.bold,
+                                fontSize:
+                                    MediaQuery.of(context).size.width * 0.07,
                               ),
                             ),
                           ),
-                        )
+                        ),
                       ],
                     ),
-                  )
+                  ),
                 ],
               ),
             ),

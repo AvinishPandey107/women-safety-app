@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:women_safety_app/utils/contants.dart';
 
 class CustomTextfield extends StatelessWidget {
@@ -18,10 +18,10 @@ class CustomTextfield extends StatelessWidget {
 
   CustomTextfield({
     this.controller,
-    this.enable=true,
+    this.enable = true,
     this.focusNode,
     this.hintText,
-    this.isPassword=false,
+    this.isPassword = false,
     this.check,
     this.keyboardtype,
     this.maxLines,
@@ -35,48 +35,43 @@ class CustomTextfield extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return TextFormField(
-      enabled: enable==true?true:enable,
-      maxLines: maxLines==null?1:maxLines,
+      enabled: enable == true ? true : enable,
+      maxLines: maxLines == null ? 1 : maxLines,
       onSaved: onsave,
       focusNode: focusNode,
       textInputAction: textInputAction,
-      keyboardType: keyboardtype==null?TextInputType.name:keyboardtype,
+      keyboardType: keyboardtype == null ? TextInputType.name : keyboardtype,
       controller: controller,
       validator: validate,
-      obscureText: isPassword==false?false:isPassword,
+      obscureText: isPassword == false ? false : isPassword,
       decoration: InputDecoration(
         prefixIcon: prefix,
         suffixIcon: suffix,
-        labelText: hintText?? "hint text..",
+        labelText: hintText ?? "hint text..",
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(30),
           borderSide: BorderSide(
-            style: BorderStyle.solid, 
+            style: BorderStyle.solid,
             color: Color.fromARGB(255, 213, 81, 125),
           ),
         ),
 
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(30),
-          borderSide: BorderSide(
-            style: BorderStyle.solid,
-            color: primaryColor,
-          ),
+          borderSide: BorderSide(style: BorderStyle.solid, color: primaryColor),
         ),
 
         focusedErrorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(30),
-          borderSide: BorderSide(
-            style: BorderStyle.solid,
-            color: Colors.red,
-          ),
+          borderSide: BorderSide(style: BorderStyle.solid, color: Colors.red),
         ),
 
         errorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(30),
           borderSide: BorderSide(
-            style: BorderStyle.solid, 
-            color: Colors.red,width: 2,
+            style: BorderStyle.solid,
+            color: Colors.red,
+            width: 2,
           ),
         ),
       ),

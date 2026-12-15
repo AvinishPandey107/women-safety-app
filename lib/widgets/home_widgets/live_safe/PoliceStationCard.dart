@@ -1,8 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class PoliceStationCard extends StatelessWidget {
-  final Function? onMapFunction;
-  const PoliceStationCard({Key? key, this.onMapFunction}) : super(key: key);
+  final ValueChanged<String> onMapFunction;
+  const PoliceStationCard({super.key, required this.onMapFunction});
 
   @override
   Widget build(BuildContext context) {
@@ -14,9 +14,7 @@ class PoliceStationCard extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           InkWell(
-            onTap: () {
-              onMapFunction!('Police stations near me');
-            },
+            onTap: () => onMapFunction('police station'),
             child: Card(
               elevation: 4,
               shape: RoundedRectangleBorder(

@@ -1,20 +1,20 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class HospitalCard extends StatelessWidget {
-  final Function? onMapFunction;
-  const HospitalCard({Key? key, this.onMapFunction}) : super(key: key);
+  final ValueChanged<String> onMapFunction;
+  const HospitalCard({super.key, required this.onMapFunction});
 
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(left: 20), // Matches spacing from screen edge
+      padding: const EdgeInsets.only(
+        left: 20,
+      ), // Matches spacing from screen edge
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
           InkWell(
-            onTap: () {
-              onMapFunction!('Hospitals near me');
-            },
+            onTap: () => onMapFunction('hospital'),
             child: Card(
               elevation: 4,
               shape: RoundedRectangleBorder(
@@ -37,10 +37,7 @@ class HospitalCard extends StatelessWidget {
           const SizedBox(height: 6),
           const Text(
             'Hospital',
-            style: TextStyle(
-              fontSize: 20,
-              fontWeight: FontWeight.w500,
-            ),
+            style: TextStyle(fontSize: 20, fontWeight: FontWeight.w500),
           ),
         ],
       ),

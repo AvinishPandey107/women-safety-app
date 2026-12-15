@@ -1,10 +1,10 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_phone_direct_caller/flutter_phone_direct_caller.dart';
 
 class FireBrigadeEmergency extends StatelessWidget {
   const FireBrigadeEmergency({super.key});
 
-  _callNumber(String number) async{
+  _callNumber(String number) async {
     await FlutterPhoneDirectCaller.callNumber(number);
   }
 
@@ -39,7 +39,12 @@ class FireBrigadeEmergency extends StatelessWidget {
                 children: [
                   CircleAvatar(
                     radius: 30,
-                    backgroundColor: const Color.fromARGB(40, 255, 255, 255).withOpacity(0.1),
+                    backgroundColor: const Color.fromARGB(
+                      40,
+                      255,
+                      255,
+                      255,
+                    ).withValues(alpha: 0.1),
                     child: Image.asset(
                       "assets/3d-cartoon-fire-flame-icon_84443-57165-removebg-preview.png",
                     ),
@@ -49,43 +54,45 @@ class FireBrigadeEmergency extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('Fire Brigade Emergency',
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontWeight: FontWeight.bold,
-                          fontSize: MediaQuery.of(context).size.width*0.05,
-                        ),
+                        Text(
+                          'Fire Brigade Emergency',
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontWeight: FontWeight.bold,
+                            fontSize: MediaQuery.of(context).size.width * 0.05,
+                          ),
                         ),
                         Text(
                           'In case of FIRE call',
                           style: TextStyle(
                             color: const Color.fromARGB(255, 255, 237, 213),
                             fontWeight: FontWeight.bold,
-                            fontSize: MediaQuery.of(context).size.width*0.04,
+                            fontSize: MediaQuery.of(context).size.width * 0.04,
                           ),
                         ),
                         Container(
                           height: 30,
                           width: 80,
-                          
+
                           decoration: BoxDecoration(
                             color: const Color.fromARGB(255, 255, 237, 213),
-                            borderRadius: BorderRadius.circular(20)
+                            borderRadius: BorderRadius.circular(20),
                           ),
                           child: Center(
                             child: Text(
                               '1-0-1',
                               style: TextStyle(
-                              color: const Color.fromARGB(255, 154, 52, 18),
-                              fontWeight: FontWeight.bold,
-                              fontSize: MediaQuery.of(context).size.width*0.07,
+                                color: const Color.fromARGB(255, 154, 52, 18),
+                                fontWeight: FontWeight.bold,
+                                fontSize:
+                                    MediaQuery.of(context).size.width * 0.07,
                               ),
                             ),
                           ),
-                        )
+                        ),
                       ],
                     ),
-                  )
+                  ),
                 ],
               ),
             ),

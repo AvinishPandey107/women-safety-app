@@ -1,6 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:women_safety_app/components/PrimaryButton.dart';
 import 'package:women_safety_app/components/SecondaryButton.dart';
 import 'package:women_safety_app/components/custom_textfield.dart';
@@ -41,17 +41,21 @@ class _LoginScreenState extends State<LoginScreen> {
             .collection('users')
             .doc(userCredential.user!.uid)
             .get()
-            .then((value) => {
-              if(value['type']=='parent'){
-                print(value['type']),
-                MySharedPreference.saveUserType('parent'),
-                goTo(context, ParentHomeScreen())
-              }
-              else{
-                MySharedPreference.saveUserType('child'),
-                goTo(context, HomeScreen())
-              }
-            });
+            .then(
+              (value) => {
+                if (value['type'] == 'parent')
+                  {
+                    print(value['type']),
+                    MySharedPreference.saveUserType('parent'),
+                    goTo(context, ParentHomeScreen()),
+                  }
+                else
+                  {
+                    MySharedPreference.saveUserType('child'),
+                    goTo(context, HomeScreen()),
+                  },
+              },
+            );
         goTo(context, HomeScreen());
       }
     } on FirebaseAuthException catch (e) {
